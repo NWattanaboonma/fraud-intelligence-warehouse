@@ -1,0 +1,45 @@
+Limit  (cost=494785.68..494785.70 rows=10 width=136) (actual time=7300.136..7300.142 rows=10 loops=1)
+  Buffers: shared hit=28763, temp read=10468 written=10469
+  ->  Sort  (cost=494785.68..495484.84 rows=279667 width=136) (actual time=7288.243..7288.248 rows=10 loops=1)
+        Sort Key: (round((w.spend / NULLIF(w.avg_30d, '0'::numeric)), 1)) DESC
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=28763, temp read=10468 written=10469
+        ->  Subquery Scan on w  (cost=334925.26..488742.17 rows=279667 width=136) (actual time=2316.584..7187.563 rows=506734 loops=1)
+              Filter: ((w.full_date >= '2019-01-01'::date) AND (w.avg_30d > '0'::numeric))
+              Rows Removed by Filter: 2010270
+              Buffers: shared hit=28763, temp read=10468 written=10469
+              ->  WindowAgg  (cost=334925.26..448190.44 rows=2517004 width=104) (actual time=2314.218..6866.881 rows=2517004 loops=1)
+                    Buffers: shared hit=28763, temp read=10468 written=10469
+                    ->  GroupAggregate  (cost=334925.26..404142.87 rows=2517004 width=72) (actual time=2314.183..3941.136 rows=2517004 loops=1)
+                          Group Key: cu.user_id, d.full_date
+                          Buffers: shared hit=28763, temp read=10468 written=10469
+                          ->  Sort  (cost=334925.26..341217.77 rows=2517004 width=22) (actual time=2314.135..2567.998 rows=2517004 loops=1)
+                                Sort Key: cu.user_id, d.full_date
+                                Sort Method: external merge  Disk: 83744kB
+                                Buffers: shared hit=28763, temp read=10468 written=10469
+                                ->  Hash Join  (cost=319.76..67326.51 rows=2517004 width=22) (actual time=1.277..858.780 rows=2517004 loops=1)
+                                      Hash Cond: (s.date_key = d.date_key)
+                                      Buffers: shared hit=28763
+                                      ->  Hash Join  (cost=242.47..60629.29 rows=2517004 width=22) (actual time=0.884..555.880 rows=2517004 loops=1)
+                                            Hash Cond: (s.customer_sk = cu.customer_sk)
+                                            Buffers: shared hit=28735
+                                            ->  Seq Scan on fact_customer_daily s  (cost=0.00..53774.04 rows=2517004 width=22) (actual time=0.004..138.103 rows=2517004 loops=1)
+                                                  Buffers: shared hit=28604
+                                            ->  Hash  (cost=180.54..180.54 rows=4954 width=8) (actual time=0.863..0.863 rows=4954 loops=1)
+                                                  Buckets: 8192  Batches: 1  Memory Usage: 258kB
+                                                  Buffers: shared hit=131
+                                                  ->  Seq Scan on dim_customer cu  (cost=0.00..180.54 rows=4954 width=8) (actual time=0.005..0.473 rows=4954 loops=1)
+                                                        Buffers: shared hit=131
+                                      ->  Hash  (cost=49.91..49.91 rows=2191 width=8) (actual time=0.381..0.382 rows=2191 loops=1)
+                                            Buckets: 4096  Batches: 1  Memory Usage: 118kB
+                                            Buffers: shared hit=28
+                                            ->  Seq Scan on dim_date d  (cost=0.00..49.91 rows=2191 width=8) (actual time=0.016..0.199 rows=2191 loops=1)
+                                                  Buffers: shared hit=28
+Planning:
+  Buffers: shared hit=17
+Planning Time: 0.603 ms
+JIT:
+  Functions: 35
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 2.006 ms, Inlining 0.000 ms, Optimization 0.625 ms, Emission 11.323 ms, Total 13.954 ms
+Execution Time: 7310.569 ms

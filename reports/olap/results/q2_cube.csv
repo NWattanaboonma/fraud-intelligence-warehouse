@@ -1,0 +1,354 @@
+region,mcc_category,channel_name,txn_count,fraud_count,fraud_pct
+,,,8579189,11693,0.1363
+Online,,Online,1066707,5978,0.5604
+,,Online,1066707,5978,0.5604
+Online,,,1074054,5978,0.5566
+,,Chip,6051721,4836,0.0799
+International,,,57977,4682,8.0756
+International,,Chip,50108,4243,8.4677
+,General Merchandise,,856296,3512,0.4101
+,Other Retail,,572251,1910,0.3338
+Online,General Merchandise,Online,85164,1750,2.0549
+,General Merchandise,Online,85164,1750,2.0549
+Online,General Merchandise,,85164,1750,2.0549
+,General Merchandise,Chip,631596,1503,0.2380
+International,General Merchandise,,2847,1454,51.0713
+International,General Merchandise,Chip,2559,1325,51.7780
+,Transportation,,982120,1033,0.1052
+,Other Retail,Chip,450545,967,0.2146
+International,Other Retail,,3254,928,28.5187
+,,Swipe,1460761,879,0.0602
+International,Other Retail,Chip,2902,845,29.1178
+,Lodging,,105531,815,0.7723
+Online,Other Retail,,15825,749,4.7330
+Online,Other Retail,Online,15825,749,4.7330
+,Other Retail,Online,15825,749,4.7330
+,Entertainment & Recreation,,207368,727,0.3506
+,Grocery & Food Stores,,1942995,713,0.0367
+Online,Cash & Money Transfer,Online,686,686,100.0000
+,Cash & Money Transfer,,374527,686,0.1832
+,Cash & Money Transfer,Online,686,686,100.0000
+Online,Cash & Money Transfer,,686,686,100.0000
+,Entertainment & Recreation,Online,70541,633,0.8974
+Online,Entertainment & Recreation,,70541,633,0.8974
+Online,Entertainment & Recreation,Online,70541,633,0.8974
+,Transportation,Online,677401,629,0.0929
+Online,Transportation,Online,677401,629,0.0929
+Online,Transportation,,677401,629,0.0929
+International,Grocery & Food Stores,,14863,612,4.1176
+,Grocery & Food Stores,Chip,1573044,610,0.0388
+International,Grocery & Food Stores,Chip,13121,545,4.1536
+,Restaurants & Bars,,1107844,478,0.0431
+,Electronics & Computers,,6157,469,7.6173
+,Pharmacy & Drug Stores,,495289,439,0.0886
+International,,Swipe,7869,439,5.5789
+International,Lodging,,6036,408,6.7594
+Online,Lodging,,396,396,100.0000
+Online,Lodging,Online,396,396,100.0000
+,Lodging,Online,396,396,100.0000
+South,,,2856827,377,0.0132
+International,Transportation,,5389,375,6.9586
+,Lodging,Chip,74522,368,0.4938
+,Transportation,Chip,244636,360,0.1472
+International,Lodging,Chip,4630,360,7.7754
+,Electronics & Computers,Online,2433,344,14.1389
+Online,Electronics & Computers,,2433,344,14.1389
+Online,Electronics & Computers,Online,2433,344,14.1389
+International,Transportation,Chip,4142,342,8.2569
+,Travel & Airlines,,38419,341,0.8876
+Online,Travel & Airlines,,22471,294,1.3084
+Online,Travel & Airlines,Online,15124,294,1.9439
+,Travel & Airlines,Online,15124,294,1.9439
+Midwest,,,1614774,275,0.0170
+,Restaurants & Bars,Chip,891117,275,0.0309
+,General Merchandise,Swipe,139536,259,0.1856
+,Pharmacy & Drug Stores,Chip,401039,255,0.0636
+,Gas Stations,,900507,249,0.0277
+International,Gas Stations,,6150,249,4.0488
+International,Pharmacy & Drug Stores,,1847,235,12.7233
+International,Restaurants & Bars,,17234,229,1.3288
+International,Gas Stations,Chip,5492,221,4.0240
+,Gas Stations,Chip,718127,221,0.0308
+International,Pharmacy & Drug Stores,Chip,1615,219,13.5604
+West,,,1639764,216,0.0132
+South,,Chip,2286071,213,0.0093
+International,Restaurants & Bars,Chip,15331,212,1.3828
+,Other Retail,Swipe,105881,194,0.1832
+Midwest,,Chip,1285936,170,0.0132
+Northeast,,,1335793,165,0.0124
+South,,Swipe,570756,164,0.0287
+,Utilities & Telecom,,332262,160,0.0482
+Online,Utilities & Telecom,Online,159759,160,0.1002
+Online,Utilities & Telecom,,159759,160,0.1002
+,Utilities & Telecom,Online,159759,160,0.1002
+,Pharmacy & Drug Stores,Online,142,142,100.0000
+Online,Pharmacy & Drug Stores,Online,142,142,100.0000
+Online,Pharmacy & Drug Stores,,142,142,100.0000
+International,General Merchandise,Swipe,288,129,44.7917
+West,,Chip,1329793,128,0.0096
+International,Electronics & Computers,,128,125,97.6563
+Online,Restaurants & Bars,Online,125,125,100.0000
+Online,Restaurants & Bars,,125,125,100.0000
+,Restaurants & Bars,Online,125,125,100.0000
+,Electronics & Computers,Chip,3010,114,3.7874
+International,Electronics & Computers,Chip,116,114,98.2759
+South,General Merchandise,,307161,112,0.0365
+Midwest,,Swipe,328838,105,0.0319
+,Grocery & Food Stores,Swipe,369951,103,0.0278
+West,,Swipe,309971,88,0.0284
+South,Other Retail,,213283,88,0.0413
+Northeast,,Swipe,243327,83,0.0341
+International,Other Retail,Swipe,352,83,23.5795
+Northeast,,Chip,1092466,82,0.0075
+West,General Merchandise,,157878,79,0.0500
+,Restaurants & Bars,Swipe,216602,78,0.0360
+Midwest,General Merchandise,,161245,74,0.0459
+South,General Merchandise,Chip,249970,71,0.0284
+,Services,,488097,68,0.0139
+International,Grocery & Food Stores,Swipe,1742,67,3.8462
+,Government,,61992,63,0.1016
+,Government,Online,63,63,100.0000
+Online,Government,Online,63,63,100.0000
+Online,Government,,63,63,100.0000
+Midwest,Other Retail,,119021,62,0.0521
+,Entertainment & Recreation,Chip,106092,56,0.0528
+,Lodging,Swipe,30613,51,0.1666
+International,Lodging,Swipe,1406,48,3.4139
+International,Travel & Airlines,,47,47,100.0000
+,Services,Chip,371091,47,0.0127
+Midwest,General Merchandise,Chip,130965,45,0.0344
+South,Restaurants & Bars,,412394,44,0.0107
+South,Grocery & Food Stores,,728502,44,0.0060
+,Transportation,Swipe,60083,44,0.0732
+South,Other Retail,Chip,172304,44,0.0255
+South,Other Retail,Swipe,40979,44,0.1074
+,Travel & Airlines,Chip,20256,43,0.2123
+International,Travel & Airlines,Chip,43,43,100.0000
+Northeast,General Merchandise,,142001,43,0.0303
+Northeast,Other Retail,,105383,42,0.0399
+West,General Merchandise,Swipe,29510,42,0.1423
+,Pharmacy & Drug Stores,Swipe,94108,42,0.0446
+West,Other Retail,,115485,41,0.0355
+South,General Merchandise,Swipe,57191,41,0.0717
+,Entertainment & Recreation,Swipe,30735,38,0.1236
+West,General Merchandise,Chip,128368,37,0.0288
+Midwest,Restaurants & Bars,,232689,34,0.0146
+International,Transportation,Swipe,1247,33,2.6464
+Midwest,Other Retail,Swipe,24783,32,0.1291
+Midwest,Entertainment & Recreation,,26622,31,0.1164
+,Health & Medical,,74348,30,0.0404
+Midwest,Other Retail,Chip,94238,30,0.0318
+Midwest,Grocery & Food Stores,,437407,30,0.0069
+West,Other Retail,Chip,91402,30,0.0328
+Midwest,General Merchandise,Swipe,30280,29,0.0958
+Northeast,Restaurants & Bars,,209557,28,0.0134
+,Gas Stations,Swipe,182380,28,0.0154
+International,Gas Stations,Swipe,658,28,4.2553
+South,Grocery & Food Stores,Chip,592247,27,0.0046
+South,Entertainment & Recreation,,51750,27,0.0522
+South,Pharmacy & Drug Stores,,196947,26,0.0132
+Midwest,Entertainment & Recreation,Chip,21423,26,0.1214
+Northeast,General Merchandise,Chip,119734,25,0.0209
+Northeast,Other Retail,Swipe,15684,24,0.1530
+South,Restaurants & Bars,Swipe,85892,23,0.0268
+South,Restaurants & Bars,Chip,326502,21,0.0064
+Midwest,Grocery & Food Stores,Chip,343653,21,0.0061
+West,Entertainment & Recreation,,30614,20,0.0653
+International,Services,,182,20,10.9890
+Northeast,General Merchandise,Swipe,22267,18,0.0808
+West,Restaurants & Bars,,235845,18,0.0076
+Northeast,Other Retail,Chip,89699,18,0.0201
+Midwest,Restaurants & Bars,Chip,187409,17,0.0091
+West,Grocery & Food Stores,,428574,17,0.0040
+Midwest,Restaurants & Bars,Swipe,45280,17,0.0375
+International,Restaurants & Bars,Swipe,1903,17,0.8933
+,Health & Medical,Chip,61042,17,0.0278
+South,Grocery & Food Stores,Swipe,136255,17,0.0125
+International,Services,Chip,157,17,10.8280
+Northeast,Entertainment & Recreation,,27841,16,0.0575
+South,Services,,196372,16,0.0081
+International,Pharmacy & Drug Stores,Swipe,232,16,6.8966
+South,Pharmacy & Drug Stores,Chip,157719,15,0.0095
+Northeast,Restaurants & Bars,Swipe,37830,15,0.0397
+South,Entertainment & Recreation,Swipe,10320,15,0.1453
+,Services,Swipe,94669,14,0.0148
+Northeast,Restaurants & Bars,Chip,171727,13,0.0076
+,Health & Medical,Swipe,13306,13,0.0977
+West,Pharmacy & Drug Stores,,100478,13,0.0129
+South,Services,Chip,156548,12,0.0077
+West,Grocery & Food Stores,Chip,353131,12,0.0034
+Midwest,Services,,93794,12,0.0128
+South,Entertainment & Recreation,Chip,41430,12,0.0290
+Midwest,Pharmacy & Drug Stores,,104785,12,0.0115
+West,Restaurants & Bars,Chip,190148,12,0.0063
+Northeast,Pharmacy & Drug Stores,,91090,11,0.0121
+,Electronics & Computers,Swipe,714,11,1.5406
+South,Pharmacy & Drug Stores,Swipe,39228,11,0.0280
+International,Electronics & Computers,Swipe,12,11,91.6667
+West,Other Retail,Swipe,24083,11,0.0457
+West,Entertainment & Recreation,Chip,24639,11,0.0446
+Northeast,Grocery & Food Stores,,333649,10,0.0030
+Midwest,Pharmacy & Drug Stores,Chip,82308,10,0.0121
+West,Health & Medical,,16351,10,0.0612
+Northeast,Entertainment & Recreation,Swipe,9241,9,0.0974
+Midwest,Grocery & Food Stores,Swipe,93754,9,0.0096
+Midwest,Services,Chip,71045,9,0.0127
+West,Entertainment & Recreation,Swipe,5975,9,0.1506
+Midwest,Health & Medical,,16521,9,0.0545
+West,Transportation,,76308,9,0.0118
+South,Health & Medical,,27685,9,0.0325
+South,Transportation,,107024,8,0.0075
+West,Pharmacy & Drug Stores,Swipe,16730,7,0.0418
+Online,Services,Online,22337,7,0.0313
+Online,Services,,22337,7,0.0313
+Northeast,Entertainment & Recreation,Chip,18600,7,0.0376
+Northeast,Services,,84807,7,0.0083
+West,Health & Medical,Chip,13471,7,0.0520
+,Services,Online,22337,7,0.0313
+West,Pharmacy & Drug Stores,Chip,83748,6,0.0072
+Northeast,Pharmacy & Drug Stores,Swipe,15441,6,0.0389
+Midwest,Health & Medical,Chip,13161,6,0.0456
+South,Health & Medical,Swipe,4543,6,0.1321
+West,Services,,90605,6,0.0066
+Midwest,Transportation,,63533,6,0.0094
+Northeast,Transportation,,52465,6,0.0114
+West,Restaurants & Bars,Swipe,45697,6,0.0131
+Northeast,Grocery & Food Stores,Chip,270892,5,0.0018
+West,Grocery & Food Stores,Swipe,75443,5,0.0066
+South,Transportation,Chip,83505,5,0.0060
+Midwest,Entertainment & Recreation,Swipe,5199,5,0.0962
+Northeast,Grocery & Food Stores,Swipe,62757,5,0.0080
+West,Transportation,Chip,60210,5,0.0083
+Northeast,Pharmacy & Drug Stores,Chip,75649,5,0.0066
+West,Services,Chip,73429,5,0.0068
+Midwest,Lodging,,25776,5,0.0194
+Northeast,Transportation,Chip,41500,4,0.0096
+West,Transportation,Swipe,16098,4,0.0248
+International,Travel & Airlines,Swipe,4,4,100.0000
+Northeast,Services,Chip,69912,4,0.0057
+Midwest,Transportation,Chip,55279,4,0.0072
+South,Services,Swipe,39824,4,0.0100
+,Travel & Airlines,Swipe,3039,4,0.1316
+South,Transportation,Swipe,23519,3,0.0128
+South,Lodging,,20245,3,0.0148
+Midwest,Lodging,Swipe,7206,3,0.0416
+South,Health & Medical,Chip,23142,3,0.0130
+West,Lodging,Chip,29433,3,0.0102
+South,Lodging,Chip,14776,3,0.0203
+Midwest,Services,Swipe,22749,3,0.0132
+West,Lodging,,43259,3,0.0069
+Midwest,Health & Medical,Swipe,3360,3,0.0893
+Northeast,Services,Swipe,14895,3,0.0201
+International,Services,Swipe,25,3,12.0000
+West,Health & Medical,Swipe,2880,3,0.1042
+Midwest,Lodging,Chip,18570,2,0.0108
+Midwest,Transportation,Swipe,8254,2,0.0242
+Midwest,Pharmacy & Drug Stores,Swipe,22477,2,0.0089
+Northeast,Transportation,Swipe,10965,2,0.0182
+Northeast,Health & Medical,,13791,2,0.0145
+Northeast,Health & Medical,Swipe,2523,1,0.0396
+West,Services,Swipe,17176,1,0.0058
+Northeast,Health & Medical,Chip,11268,1,0.0089
+,Government,Swipe,13426,0,0.0000
+,Financial Services,Online,16711,0,0.0000
+Northeast,Financial Services,Swipe,344,0,0.0000
+Northeast,Lodging,Swipe,2706,0,0.0000
+South,Financial Services,Chip,5509,0,0.0000
+West,Financial Services,Swipe,555,0,0.0000
+Midwest,Financial Services,Chip,2732,0,0.0000
+South,Gas Stations,Chip,264894,0,0.0000
+,Cash & Money Transfer,Swipe,70654,0,0.0000
+West,Utilities & Telecom,Swipe,6637,0,0.0000
+South,Travel & Airlines,Swipe,1088,0,0.0000
+,Financial Services,Swipe,2758,0,0.0000
+Northeast,Lodging,Chip,7113,0,0.0000
+,Financial Services,Chip,13717,0,0.0000
+West,Gas Stations,Swipe,37296,0,0.0000
+Midwest,Gas Stations,Chip,156679,0,0.0000
+,Cash & Money Transfer,Chip,303187,0,0.0000
+South,Utilities & Telecom,Swipe,11134,0,0.0000
+,Utilities & Telecom,Swipe,32306,0,0.0000
+West,Travel & Airlines,Chip,3198,0,0.0000
+West,Financial Services,Chip,3169,0,0.0000
+West,Lodging,Swipe,13826,0,0.0000
+,Utilities & Telecom,Chip,140197,0,0.0000
+Midwest,Government,Swipe,3469,0,0.0000
+Midwest,Cash & Money Transfer,Chip,62562,0,0.0000
+West,Government,Chip,9283,0,0.0000
+South,Government,Swipe,4328,0,0.0000
+,Government,Chip,48503,0,0.0000
+Northeast,Government,Swipe,2241,0,0.0000
+Midwest,Financial Services,Swipe,508,0,0.0000
+South,Electronics & Computers,Chip,1239,0,0.0000
+West,Cash & Money Transfer,Chip,67819,0,0.0000
+Northeast,Electronics & Computers,Swipe,217,0,0.0000
+South,Cash & Money Transfer,Chip,123665,0,0.0000
+South,Utilities & Telecom,Chip,50315,0,0.0000
+,Financial Services,,33186,0,0.0000
+West,Gas Stations,Chip,166858,0,0.0000
+Midwest,Utilities & Telecom,Swipe,8763,0,0.0000
+West,Cash & Money Transfer,Swipe,13648,0,0.0000
+South,Gas Stations,Swipe,82254,0,0.0000
+Northeast,Cash & Money Transfer,Chip,49141,0,0.0000
+Northeast,Travel & Airlines,Swipe,540,0,0.0000
+West,Electronics & Computers,Swipe,162,0,0.0000
+Online,,Chip,7347,0,0.0000
+Midwest,Gas Stations,Swipe,36841,0,0.0000
+Online,Financial Services,Online,16711,0,0.0000
+Northeast,Government,Chip,10785,0,0.0000
+Midwest,Travel & Airlines,Swipe,540,0,0.0000
+Midwest,Government,Chip,11163,0,0.0000
+Midwest,Electronics & Computers,,729,0,0.0000
+West,Electronics & Computers,,695,0,0.0000
+Northeast,Utilities & Telecom,,33182,0,0.0000
+Online,Financial Services,,16711,0,0.0000
+South,Financial Services,,6860,0,0.0000
+Midwest,Utilities & Telecom,,40281,0,0.0000
+Northeast,Electronics & Computers,,752,0,0.0000
+West,Financial Services,,3724,0,0.0000
+Northeast,Cash & Money Transfer,,63714,0,0.0000
+Midwest,Cash & Money Transfer,,77795,0,0.0000
+South,Cash & Money Transfer,,150865,0,0.0000
+South,Travel & Airlines,,6122,0,0.0000
+Northeast,Government,,13026,0,0.0000
+Midwest,Government,,14632,0,0.0000
+South,Gas Stations,,347148,0,0.0000
+South,Government,,21600,0,0.0000
+Northeast,Gas Stations,Swipe,25331,0,0.0000
+West,Electronics & Computers,Chip,533,0,0.0000
+West,Government,Swipe,3388,0,0.0000
+South,Lodging,Swipe,5469,0,0.0000
+South,Cash & Money Transfer,Swipe,27200,0,0.0000
+South,Travel & Airlines,Chip,5034,0,0.0000
+Northeast,Gas Stations,Chip,124204,0,0.0000
+Midwest,Gas Stations,,193520,0,0.0000
+Northeast,Travel & Airlines,,2530,0,0.0000
+Midwest,Electronics & Computers,Swipe,142,0,0.0000
+South,Financial Services,Swipe,1351,0,0.0000
+Northeast,Cash & Money Transfer,Swipe,14573,0,0.0000
+West,Utilities & Telecom,Chip,30954,0,0.0000
+South,Electronics & Computers,,1420,0,0.0000
+Northeast,Utilities & Telecom,Chip,27410,0,0.0000
+West,Government,,12671,0,0.0000
+South,Electronics & Computers,Swipe,181,0,0.0000
+South,Government,Chip,17272,0,0.0000
+West,Travel & Airlines,,4065,0,0.0000
+West,Gas Stations,,204154,0,0.0000
+West,Cash & Money Transfer,,81467,0,0.0000
+Midwest,Financial Services,,3240,0,0.0000
+South,Utilities & Telecom,,61449,0,0.0000
+Northeast,Lodging,,9819,0,0.0000
+Northeast,Electronics & Computers,Chip,535,0,0.0000
+West,Utilities & Telecom,,37591,0,0.0000
+Northeast,Gas Stations,,149535,0,0.0000
+Midwest,Travel & Airlines,,3184,0,0.0000
+Northeast,Financial Services,Chip,2307,0,0.0000
+West,Travel & Airlines,Swipe,867,0,0.0000
+Northeast,Financial Services,,2651,0,0.0000
+Northeast,Travel & Airlines,Chip,1990,0,0.0000
+Online,Travel & Airlines,Chip,7347,0,0.0000
+Midwest,Travel & Airlines,Chip,2644,0,0.0000
+Midwest,Cash & Money Transfer,Swipe,15233,0,0.0000
+Midwest,Utilities & Telecom,Chip,31518,0,0.0000
+Midwest,Electronics & Computers,Chip,587,0,0.0000
+Northeast,Utilities & Telecom,Swipe,5772,0,0.0000

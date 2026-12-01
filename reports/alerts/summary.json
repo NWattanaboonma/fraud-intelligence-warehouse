@@ -1,0 +1,17 @@
+{
+  "train_years": "2015-2017",
+  "test_years": "2018-2019",
+  "test_rows": 3445547,
+  "test_frauds": 4578,
+  "top_per_day": 50,
+  "params": {
+    "max_depth": 6,
+    "learning_rate": 0.05,
+    "min_child_weight": 1,
+    "n_estimators": 717
+  },
+  "PR-AUC": 0.32255750909046843,
+  "ROC-AUC": 0.994836603444083,
+  "Precision@1000": 0.531,
+  "Recall@1000": 0.11598951507208388
+}

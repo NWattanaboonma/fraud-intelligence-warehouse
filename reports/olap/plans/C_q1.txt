@@ -1,0 +1,14 @@
+GroupAggregate  (cost=3.37..4.81 rows=24 width=108) (actual time=0.016..0.070 rows=86 loops=1)
+  Group Key: year, quarter, month
+  Group Key: year, quarter
+  Group Key: year
+  Group Key: ()
+  Buffers: shared hit=1
+  ->  Sort  (cost=3.37..3.52 rows=60 width=28) (actual time=0.011..0.014 rows=60 loops=1)
+        Sort Key: year, quarter, month
+        Sort Method: quicksort  Memory: 28kB
+        Buffers: shared hit=1
+        ->  Seq Scan on mv_fraud_by_month  (cost=0.00..1.60 rows=60 width=28) (actual time=0.003..0.006 rows=60 loops=1)
+              Buffers: shared hit=1
+Planning Time: 0.033 ms
+Execution Time: 0.084 ms

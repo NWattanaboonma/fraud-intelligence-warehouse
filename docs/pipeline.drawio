@@ -1,0 +1,94 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="pipeline" name="Pipeline overview">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="ITCS544 Fraud Intelligence Warehouse – pipeline" style="text;html=1;fontSize=20;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="10" width="700" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="lane_src" value="Sources (raw)" style="swimlane;horizontal=0;fillColor=#F1EFE8;strokeColor=#888780;fontStyle=1;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="1020" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="src_tx" value="&lt;b&gt;Transactions CSV&lt;/b&gt;&lt;br&gt;~24M rows, 15 cols" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5F5E5A;" vertex="1" parent="lane_src">
+          <mxGeometry x="60" y="30" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="src_users" value="&lt;b&gt;Users CSV&lt;/b&gt;&lt;br&gt;2,000 customers (no ID col)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5F5E5A;" vertex="1" parent="lane_src">
+          <mxGeometry x="300" y="30" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="src_cards" value="&lt;b&gt;Cards CSV&lt;/b&gt;&lt;br&gt;~6k cards (PII: number, CVV)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5F5E5A;" vertex="1" parent="lane_src">
+          <mxGeometry x="540" y="30" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="src_ref" value="&lt;b&gt;Reference data&lt;/b&gt;&lt;br&gt;MCC codes · zip→lat/long · holidays" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#5F5E5A;" vertex="1" parent="lane_src">
+          <mxGeometry x="780" y="30" width="200" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="audit" value="&lt;b&gt;Step 0: Raw data audit&lt;/b&gt;&lt;br&gt;data_audit.py (PySpark)&lt;br&gt;&lt;i&gt;check only, change nothing&lt;/i&gt;&lt;br&gt;&lt;b&gt;← we are here&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;strokeWidth=3;" vertex="1" parent="1">
+          <mxGeometry x="820" y="230" width="240" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="audit_rep" value="&lt;b&gt;audit_report.md&lt;/b&gt;&lt;br&gt;6 dimensions: completeness, validity,&lt;br&gt;uniqueness, consistency, integrity, distribution" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="820" y="360" width="240" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="staging" value="&lt;b&gt;Step 1: Staging (PySpark → PostgreSQL schema: staging)&lt;/b&gt;&lt;br&gt;strip $ · build timestamp · zip float→text · fill ONLINE · split errors · Yes/No→1/0&lt;br&gt;dedupe · SHA-256 hash PII · join users + cards + reference · log to etl_log" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;" vertex="1" parent="1">
+          <mxGeometry x="40" y="230" width="740" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="dwh" value="&lt;b&gt;Step 2: Data warehouse (PostgreSQL schema: dwh)&lt;/b&gt;&lt;br&gt;fact_transaction (+ transaction_id degenerate dim, behavior features)&lt;br&gt;fact_customer_daily (snapshot)&lt;br&gt;dim_date · dim_time · dim_customer (SCD2) · dim_card (SCD2) · dim_merchant (SCD3) · dim_channel · dim_error" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;" vertex="1" parent="1">
+          <mxGeometry x="40" y="360" width="740" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="olap" value="&lt;b&gt;Step 3a: OLAP (5 queries)&lt;/b&gt;&lt;br&gt;roll-up · cube · slice/dice · pivot · window&lt;br&gt;benchmark: no index → index → partition + MV&lt;br&gt;&lt;i&gt;answers H1&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;" vertex="1" parent="1">
+          <mxGeometry x="40" y="500" width="350" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="mining" value="&lt;b&gt;Step 3b: Mining (Fateme)&lt;/b&gt;&lt;br&gt;baselines: LogReg, XGBoost raw features&lt;br&gt;XGBoost + behavior features · Isolation Forest&lt;br&gt;&lt;i&gt;answers H2, H3 (PR-AUC, ROC-AUC)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;" vertex="1" parent="1">
+          <mxGeometry x="430" y="500" width="350" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="report" value="&lt;b&gt;Progress report + live demo&lt;/b&gt; (due 13 Oct)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="640" width="740" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="lane_src" target="staging">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="410" y="200" as="sourcePoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;exitX=0.92;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="lane_src" target="audit">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="staging" target="dwh">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;" edge="1" parent="1" source="audit" target="audit_rep">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;exitX=0.25;exitY=1;" edge="1" parent="1" source="dwh" target="olap">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;exitX=0.75;exitY=1;" edge="1" parent="1" source="dwh" target="mining">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="olap" target="report">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="mining" target="report">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" value="before-cleaning numbers" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;fontSize=11;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="audit_rep" target="report">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="leg_a" value="Part A (you)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="720" width="110" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg_b" value="Part B (Fateme)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="170" y="720" width="110" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg_c" value="dashed = evidence for the report, not data flow" style="text;html=1;fontSize=11;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="300" y="720" width="320" height="30" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

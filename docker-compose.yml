@@ -1,0 +1,67 @@
+# Fraud Intelligence Warehouse
+# Start everything:  .\run.ps1 setup      (or: docker compose up -d)
+# Dashboard: http://localhost:8501   Jupyter: http://localhost:8888 (token itcs544)
+# Postgres: localhost:5432  db=fraud_dwh  user=dwh  pass=dwh
+# Never run "docker compose down -v": it deletes the warehouse volume.
+
+name: fraud-dwh
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: fraud-postgres
+    environment:
+      POSTGRES_DB: fraud_dwh
+      POSTGRES_USER: dwh
+      POSTGRES_PASSWORD: dwh
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/init:/docker-entrypoint-initdb.d   # runs *.sql once on first start
+    # tuned a bit for analytical queries on a laptop
+    command: >
+      postgres -c shared_buffers=1GB -c work_mem=128MB
+               -c maintenance_work_mem=512MB -c max_parallel_workers_per_gather=4
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dwh -d fraud_dwh"]
+      interval: 5s
+      retries: 10
+
+  spark:
+    image: quay.io/jupyter/pyspark-notebook:spark-3.5.3
+    container_name: fraud-spark
+    environment:
+      JUPYTER_TOKEN: itcs544
+      SPARK_DRIVER_MEMORY: 6g          # lower to 4g if your laptop has 8GB RAM
+      PG_URL: jdbc:postgresql://postgres:5432/fraud_dwh
+      PG_USER: dwh
+      PG_PASSWORD: dwh
+    ports:
+      - "8888:8888"
+      - "4040:4040"
+    volumes:
+      - ./:/home/jovyan/work           # whole project visible inside the container
+    working_dir: /home/jovyan/work
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  dashboard:
+    build: ./app
+    image: fraud-dashboard
+    container_name: fraud-dashboard
+    environment:
+      PG_DSN: host=postgres port=5432 dbname=fraud_dwh user=dwh password=dwh
+      PROJECT_DIR: /project
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./:/project:ro                 # reads sql/, src/ and reports/ from the project
+    working_dir: /project/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:

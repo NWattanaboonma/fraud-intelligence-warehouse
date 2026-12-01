@@ -1,0 +1,15 @@
+data/*
+!data/README.md
+!data/reference/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+*.zip
+*.log
+reports/alerts/*.parquet
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

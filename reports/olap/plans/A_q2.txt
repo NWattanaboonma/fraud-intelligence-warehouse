@@ -1,0 +1,49 @@
+Sort  (cost=1226488.25..1226489.51 rows=504 width=77) (actual time=12204.886..12204.900 rows=353 loops=1)
+  Sort Key: (sum(f.is_fraud)) DESC
+  Sort Method: quicksort  Memory: 52kB
+  Buffers: shared hit=102140 read=81935
+  ->  MixedAggregate  (cost=3688.62..1226465.63 rows=504 width=77) (actual time=12204.706..12204.820 rows=353 loops=1)
+        Hash Key: l.region, m.mcc_category, c.channel_name
+        Hash Key: l.region, m.mcc_category
+        Hash Key: l.region
+        Hash Key: m.mcc_category, c.channel_name
+        Hash Key: m.mcc_category
+        Hash Key: c.channel_name, l.region
+        Hash Key: c.channel_name
+        Group Key: ()
+        Batches: 1  Memory Usage: 165kB
+        Buffers: shared hit=102140 read=81935
+        ->  Hash Join  (cost=3688.62..625911.06 rows=8579189 width=33) (actual time=306.089..5374.015 rows=8579189 loops=1)
+              Hash Cond: (f.channel_key = c.channel_key)
+              Buffers: shared hit=102140 read=81935
+              ->  Hash Join  (cost=3687.55..507946.14 rows=8579189 width=31) (actual time=18.431..4209.136 rows=8579189 loops=1)
+                    Hash Cond: (f.merchant_sk = m.merchant_sk)
+                    Buffers: shared hit=102139 read=81935
+                    ->  Hash Join  (cost=919.71..387214.45 rows=8579189 width=19) (actual time=4.134..2688.998 rows=8579189 loops=1)
+                          Hash Cond: (f.location_sk = l.location_sk)
+                          Buffers: shared hit=100973 read=81935
+                          ->  Seq Scan on fact_transaction f  (cost=0.00..268330.89 rows=8579189 width=16) (actual time=0.029..755.819 rows=8579189 loops=1)
+                                Buffers: shared hit=100604 read=81935
+                          ->  Hash  (cost=613.76..613.76 rows=24476 width=11) (actual time=4.068..4.069 rows=24476 loops=1)
+                                Buckets: 32768  Batches: 1  Memory Usage: 1327kB
+                                Buffers: shared hit=369
+                                ->  Seq Scan on dim_location l  (cost=0.00..613.76 rows=24476 width=11) (actual time=0.007..1.859 rows=24476 loops=1)
+                                      Buffers: shared hit=369
+                    ->  Hash  (cost=1877.93..1877.93 rows=71193 width=20) (actual time=14.208..14.209 rows=71193 loops=1)
+                          Buckets: 131072  Batches: 1  Memory Usage: 4810kB
+                          Buffers: shared hit=1166
+                          ->  Seq Scan on dim_merchant m  (cost=0.00..1877.93 rows=71193 width=20) (actual time=0.009..5.375 rows=71193 loops=1)
+                                Buffers: shared hit=1166
+              ->  Hash  (cost=1.03..1.03 rows=3 width=10) (actual time=287.645..287.646 rows=3 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                    Buffers: shared hit=1
+                    ->  Seq Scan on dim_channel c  (cost=0.00..1.03 rows=3 width=10) (actual time=287.619..287.624 rows=3 loops=1)
+                          Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=2
+Planning Time: 0.192 ms
+JIT:
+  Functions: 43
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 1.928 ms, Inlining 9.467 ms, Optimization 168.201 ms, Emission 110.039 ms, Total 289.634 ms
+Execution Time: 12207.027 ms

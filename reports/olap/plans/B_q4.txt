@@ -1,0 +1,53 @@
+Sort  (cost=301387.42..301387.46 rows=15 width=120) (actual time=2087.348..2098.274 rows=17 loops=1)
+  Sort Key: (round(((100.0 * (sum(f.is_fraud) FILTER (WHERE (c.channel_name = 'Online'::text)))::numeric) / (NULLIF(count(*) FILTER (WHERE (c.channel_name = 'Online'::text)), 0))::numeric), 4)) DESC NULLS LAST
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=103406 read=80380
+  ->  Finalize GroupAggregate  (cost=301377.92..301387.13 rows=15 width=120) (actual time=2087.267..2098.259 rows=17 loops=1)
+        Group Key: m.mcc_category
+        Buffers: shared hit=103406 read=80380
+        ->  Gather Merge  (cost=301377.92..301385.10 rows=60 width=72) (actual time=2087.219..2098.179 rows=85 loops=1)
+              Workers Planned: 4
+              Workers Launched: 4
+              Buffers: shared hit=103406 read=80380
+              ->  Sort  (cost=300377.86..300377.90 rows=15 width=72) (actual time=2068.614..2068.620 rows=17 loops=5)
+                    Sort Key: m.mcc_category
+                    Sort Method: quicksort  Memory: 26kB
+                    Buffers: shared hit=103406 read=80380
+                    Worker 0:  Sort Method: quicksort  Memory: 26kB
+                    Worker 1:  Sort Method: quicksort  Memory: 26kB
+                    Worker 2:  Sort Method: quicksort  Memory: 26kB
+                    Worker 3:  Sort Method: quicksort  Memory: 26kB
+                    ->  Partial HashAggregate  (cost=300377.42..300377.57 rows=15 width=72) (actual time=2068.563..2068.571 rows=17 loops=5)
+                          Group Key: m.mcc_category
+                          Batches: 1  Memory Usage: 24kB
+                          Buffers: shared hit=103374 read=80380
+                          Worker 0:  Batches: 1  Memory Usage: 24kB
+                          Worker 1:  Batches: 1  Memory Usage: 24kB
+                          Worker 2:  Batches: 1  Memory Usage: 24kB
+                          Worker 3:  Batches: 1  Memory Usage: 24kB
+                          ->  Hash Join  (cost=2109.32..225310.12 rows=2144780 width=26) (actual time=22.210..1377.225 rows=1715838 loops=5)
+                                Hash Cond: (f.channel_key = c.channel_key)
+                                Buffers: shared hit=103374 read=80380
+                                ->  Parallel Hash Join  (cost=2108.26..211725.44 rows=2144780 width=24) (actual time=8.879..1033.718 rows=1715838 loops=5)
+                                      Hash Cond: (f.merchant_sk = m.merchant_sk)
+                                      Buffers: shared hit=103325 read=80380
+                                      ->  Parallel Seq Scan on fact_transaction f  (cost=0.00..203986.80 rows=2144780 width=12) (actual time=0.016..227.821 rows=1715838 loops=5)
+                                            Buffers: shared hit=102159 read=80380
+                                      ->  Parallel Hash  (cost=1584.78..1584.78 rows=41878 width=20) (actual time=8.445..8.446 rows=14239 loops=5)
+                                            Buckets: 131072  Batches: 1  Memory Usage: 5056kB
+                                            Buffers: shared hit=1166
+                                            ->  Parallel Seq Scan on dim_merchant m  (cost=0.00..1584.78 rows=41878 width=20) (actual time=0.026..2.175 rows=14239 loops=5)
+                                                  Buffers: shared hit=1166
+                                ->  Hash  (cost=1.03..1.03 rows=3 width=10) (actual time=13.298..13.299 rows=3 loops=5)
+                                      Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                      Buffers: shared hit=5
+                                      ->  Seq Scan on dim_channel c  (cost=0.00..1.03 rows=3 width=10) (actual time=13.275..13.280 rows=3 loops=5)
+                                            Buffers: shared hit=5
+Planning:
+  Buffers: shared hit=18
+Planning Time: 0.340 ms
+JIT:
+  Functions: 118
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 7.819 ms, Inlining 0.000 ms, Optimization 3.818 ms, Emission 62.858 ms, Total 74.495 ms
+Execution Time: 2100.359 ms

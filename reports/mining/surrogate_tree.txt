@@ -1,0 +1,22 @@
+|--- distance_missing <= 0.50
+|   |--- is_new_merchant <= 0.50
+|   |   |--- cat_General Merchandise <= 0.50
+|   |   |   |--- class: 0
+|   |   |--- cat_General Merchandise >  0.50
+|   |   |   |--- class: 0
+|   |--- is_new_merchant >  0.50
+|   |   |--- distance_from_home_km <= 133.35
+|   |   |   |--- class: 1
+|   |   |--- distance_from_home_km >  133.35
+|   |   |   |--- class: 0
+|--- distance_missing >  0.50
+|   |--- cat_Transportation <= 0.50
+|   |   |--- cat_Utilities & Telecom <= 0.50
+|   |   |   |--- class: 1
+|   |   |--- cat_Utilities & Telecom >  0.50
+|   |   |   |--- class: 1
+|   |--- cat_Transportation >  0.50
+|   |   |--- is_new_merchant <= 0.50
+|   |   |   |--- class: 0
+|   |   |--- is_new_merchant >  0.50
+|   |   |   |--- class: 1

@@ -1,0 +1,39 @@
+,mean_abs_shap
+distance_from_home_km,2.5388331
+log_prior_txn,1.8940399
+is_new_merchant,1.2855867
+hour,1.04931
+amount,0.6543085
+minutes_since_last_txn,0.6160729
+distance_missing,0.5704911
+ch_online,0.5301947
+amount_zscore,0.49626106
+txn_count_24h,0.49035302
+cat_Transportation,0.32858348
+ch_chip,0.2909976
+cat_Gas Stations,0.2404858
+is_foreign,0.2263337
+cat_Utilities & Telecom,0.2234357
+cat_General Merchandise,0.20928355
+cat_Grocery & Food Stores,0.18746702
+cat_Services,0.14305301
+is_new_city,0.12718923
+cat_Lodging,0.088024236
+cat_Cash & Money Transfer,0.07499764
+cat_Restaurants & Bars,0.060387496
+cat_Entertainment & Recreation,0.058165375
+cat_Pharmacy & Drug Stores,0.054904275
+cat_Other Retail,0.05152482
+cat_Travel & Airlines,0.03912309
+cat_Financial Services,0.032323036
+cat_Health & Medical,0.018070433
+cat_Electronics & Computers,0.010722685
+err_bad_pin,0.010050203
+cat_Government,0.008280978
+err_bad_cvv,0.007849574
+err_bad_expiration,0.006185509
+err_insufficient_balance,0.0035328898
+err_technical_glitch,0.0033811836
+err_bad_card_number,0.0029776723
+zscore_missing,3.51135e-05
+err_bad_zipcode,0.0

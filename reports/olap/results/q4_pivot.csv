@@ -1,0 +1,18 @@
+mcc_category,swipe_fraud_pct,chip_fraud_pct,online_fraud_pct,txn_count
+Government,0.0000,0.0000,100.0000,61992
+Lodging,0.1666,0.4938,100.0000,105531
+Cash & Money Transfer,0.0000,0.0000,100.0000,374527
+Pharmacy & Drug Stores,0.0446,0.0636,100.0000,495289
+Restaurants & Bars,0.0360,0.0309,100.0000,1107844
+Electronics & Computers,1.5406,3.7874,14.1389,6157
+Other Retail,0.1832,0.2146,4.7330,572251
+General Merchandise,0.1856,0.2380,2.0549,856296
+Travel & Airlines,0.1316,0.2123,1.9439,38419
+Entertainment & Recreation,0.1236,0.0528,0.8974,207368
+Utilities & Telecom,0.0000,0.0000,0.1002,332262
+Transportation,0.0732,0.1472,0.0929,982120
+Services,0.0148,0.0127,0.0313,488097
+Financial Services,0.0000,0.0000,0.0000,33186
+Health & Medical,0.0977,0.0278,,74348
+Grocery & Food Stores,0.0278,0.0388,,1942995
+Gas Stations,0.0154,0.0308,,900507
