@@ -1,51 +1,51 @@
-Sort  (cost=332325.88..332325.92 rows=17 width=120) (actual time=1712.627..1720.100 rows=17 loops=1)
+Sort  (cost=332328.20..332328.24 rows=16 width=120) (actual time=1687.847..1695.216 rows=17 loops=1)
   Sort Key: (round(((100.0 * (sum(f.is_fraud) FILTER (WHERE (c.channel_name = 'Online'::text)))::numeric) / (NULLIF(count(*) FILTER (WHERE (c.channel_name = 'Online'::text)), 0))::numeric), 4)) DESC NULLS LAST
   Sort Method: quicksort  Memory: 26kB
-  Buffers: shared hit=103323 read=80463
-  ->  Finalize GroupAggregate  (cost=332315.10..332325.53 rows=17 width=120) (actual time=1712.555..1720.088 rows=17 loops=1)
+  Buffers: shared hit=103295 read=80502
+  ->  Finalize GroupAggregate  (cost=332318.06..332327.88 rows=16 width=120) (actual time=1687.760..1695.193 rows=17 loops=1)
         Group Key: m.mcc_category
-        Buffers: shared hit=103323 read=80463
-        ->  Gather Merge  (cost=332315.10..332323.24 rows=68 width=72) (actual time=1712.517..1720.020 rows=85 loops=1)
+        Buffers: shared hit=103295 read=80502
+        ->  Gather Merge  (cost=332318.06..332325.72 rows=64 width=72) (actual time=1687.733..1695.131 rows=85 loops=1)
               Workers Planned: 4
               Workers Launched: 4
-              Buffers: shared hit=103323 read=80463
-              ->  Sort  (cost=331315.04..331315.08 rows=17 width=72) (actual time=1695.746..1695.751 rows=17 loops=5)
+              Buffers: shared hit=103295 read=80502
+              ->  Sort  (cost=331318.00..331318.04 rows=16 width=72) (actual time=1673.832..1673.837 rows=17 loops=5)
                     Sort Key: m.mcc_category
                     Sort Method: quicksort  Memory: 26kB
-                    Buffers: shared hit=103323 read=80463
+                    Buffers: shared hit=103295 read=80502
                     Worker 0:  Sort Method: quicksort  Memory: 26kB
                     Worker 1:  Sort Method: quicksort  Memory: 26kB
                     Worker 2:  Sort Method: quicksort  Memory: 26kB
                     Worker 3:  Sort Method: quicksort  Memory: 26kB
-                    ->  Partial HashAggregate  (cost=331314.52..331314.69 rows=17 width=72) (actual time=1695.698..1695.705 rows=17 loops=5)
+                    ->  Partial HashAggregate  (cost=331317.52..331317.68 rows=16 width=72) (actual time=1673.793..1673.800 rows=17 loops=5)
                           Group Key: m.mcc_category
                           Batches: 1  Memory Usage: 24kB
-                          Buffers: shared hit=103291 read=80463
+                          Buffers: shared hit=103263 read=80502
                           Worker 0:  Batches: 1  Memory Usage: 24kB
                           Worker 1:  Batches: 1  Memory Usage: 24kB
                           Worker 2:  Batches: 1  Memory Usage: 24kB
                           Worker 3:  Batches: 1  Memory Usage: 24kB
-                          ->  Hash Join  (cost=2109.32..256246.62 rows=2144797 width=26) (actual time=20.676..1149.086 rows=1715838 loops=5)
+                          ->  Hash Join  (cost=2113.32..256249.62 rows=2144797 width=26) (actual time=16.102..1123.313 rows=1715838 loops=5)
                                 Hash Cond: (f.channel_key = c.channel_key)
-                                Buffers: shared hit=103291 read=80463
-                                ->  Parallel Hash Join  (cost=2108.26..226754.60 rows=2144797 width=24) (actual time=7.171..857.715 rows=1715838 loops=5)
+                                Buffers: shared hit=103263 read=80502
+                                ->  Parallel Hash Join  (cost=2110.26..226755.60 rows=2144797 width=24) (actual time=5.749..834.222 rows=1715838 loops=5)
                                       Hash Cond: (f.merchant_sk = m.merchant_sk)
-                                      Buffers: shared hit=103242 read=80463
-                                      ->  Parallel Seq Scan on fact_transaction f  (cost=0.00..203986.97 rows=2144797 width=12) (actual time=0.051..180.231 rows=1715838 loops=5)
-                                            Buffers: shared hit=102076 read=80463
-                                      ->  Parallel Hash  (cost=1584.78..1584.78 rows=41878 width=20) (actual time=6.731..6.731 rows=14239 loops=5)
+                                      Buffers: shared hit=103204 read=80502
+                                      ->  Parallel Seq Scan on fact_transaction f  (cost=0.00..203985.97 rows=2144797 width=12) (actual time=0.026..176.832 rows=1715838 loops=5)
+                                            Buffers: shared hit=102036 read=80502
+                                      ->  Parallel Hash  (cost=1586.78..1586.78 rows=41878 width=20) (actual time=5.396..5.397 rows=14239 loops=5)
                                             Buckets: 131072  Batches: 1  Memory Usage: 5056kB
-                                            Buffers: shared hit=1166
-                                            ->  Parallel Seq Scan on dim_merchant m  (cost=0.00..1584.78 rows=41878 width=20) (actual time=0.017..1.554 rows=14239 loops=5)
-                                                  Buffers: shared hit=1166
-                                ->  Hash  (cost=1.03..1.03 rows=3 width=10) (actual time=13.480..13.480 rows=3 loops=5)
+                                            Buffers: shared hit=1168
+                                            ->  Parallel Seq Scan on dim_merchant m  (cost=0.00..1586.78 rows=41878 width=20) (actual time=0.017..1.347 rows=14239 loops=5)
+                                                  Buffers: shared hit=1168
+                                ->  Hash  (cost=3.03..3.03 rows=3 width=10) (actual time=10.329..10.330 rows=3 loops=5)
                                       Buckets: 1024  Batches: 1  Memory Usage: 9kB
-                                      Buffers: shared hit=5
-                                      ->  Seq Scan on dim_channel c  (cost=0.00..1.03 rows=3 width=10) (actual time=13.460..13.466 rows=3 loops=5)
-                                            Buffers: shared hit=5
-Planning Time: 0.172 ms
+                                      Buffers: shared hit=15
+                                      ->  Seq Scan on dim_channel c  (cost=0.00..3.03 rows=3 width=10) (actual time=10.303..10.315 rows=3 loops=5)
+                                            Buffers: shared hit=15
+Planning Time: 0.186 ms
 JIT:
   Functions: 118
   Options: Inlining false, Optimization false, Expressions true, Deforming true
-  Timing: Generation 7.838 ms, Inlining 0.000 ms, Optimization 3.673 ms, Emission 63.855 ms, Total 75.367 ms
-Execution Time: 1721.836 ms
+  Timing: Generation 5.020 ms, Inlining 0.000 ms, Optimization 2.501 ms, Emission 49.310 ms, Total 56.831 ms
+Execution Time: 1697.010 ms

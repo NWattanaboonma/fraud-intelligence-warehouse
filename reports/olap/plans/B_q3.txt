@@ -1,85 +1,85 @@
-Sort  (cost=220648.38..220648.41 rows=15 width=96) (actual time=492.419..500.906 rows=9 loops=1)
+Sort  (cost=220644.17..220644.21 rows=16 width=96) (actual time=417.142..423.075 rows=9 loops=1)
   Sort Key: (sum(f.is_fraud)) DESC
   Sort Method: quicksort  Memory: 25kB
-  Buffers: shared hit=162450 read=81180
-  ->  Finalize GroupAggregate  (cost=220581.85..220648.08 rows=15 width=96) (actual time=491.298..500.894 rows=9 loops=1)
+  Buffers: shared hit=162473 read=81181
+  ->  Finalize GroupAggregate  (cost=220577.20..220643.85 rows=16 width=96) (actual time=416.411..423.068 rows=9 loops=1)
         Group Key: m.mcc_category
-        Buffers: shared hit=162450 read=81180
-        ->  Gather Merge  (cost=220581.85..220646.92 rows=60 width=64) (actual time=490.921..500.787 rows=44 loops=1)
+        Buffers: shared hit=162473 read=81181
+        ->  Gather Merge  (cost=220577.20..220642.61 rows=64 width=64) (actual time=416.251..423.003 rows=43 loops=1)
               Workers Planned: 4
               Workers Launched: 4
-              Buffers: shared hit=162450 read=81180
-              ->  Partial GroupAggregate  (cost=219581.79..219639.72 rows=15 width=64) (actual time=473.052..474.149 rows=9 loops=5)
+              Buffers: shared hit=162473 read=81181
+              ->  Partial GroupAggregate  (cost=219577.14..219634.93 rows=16 width=64) (actual time=398.340..399.130 rows=9 loops=5)
                     Group Key: m.mcc_category
-                    Buffers: shared hit=162450 read=81180
-                    ->  Sort  (cost=219581.79..219593.34 rows=4619 width=26) (actual time=472.988..473.293 rows=4009 loops=5)
+                    Buffers: shared hit=162473 read=81181
+                    ->  Sort  (cost=219577.14..219588.66 rows=4607 width=26) (actual time=398.274..398.491 rows=4009 loops=5)
                           Sort Key: m.mcc_category
-                          Sort Method: quicksort  Memory: 428kB
-                          Buffers: shared hit=162450 read=81180
-                          Worker 0:  Sort Method: quicksort  Memory: 318kB
-                          Worker 1:  Sort Method: quicksort  Memory: 313kB
-                          Worker 2:  Sort Method: quicksort  Memory: 317kB
-                          Worker 3:  Sort Method: quicksort  Memory: 307kB
-                          ->  Nested Loop  (cost=299.39..219300.65 rows=4619 width=26) (actual time=19.622..471.146 rows=4009 loops=5)
-                                Buffers: shared hit=162418 read=81180
-                                ->  Hash Join  (cost=299.09..217861.29 rows=4619 width=14) (actual time=19.593..458.645 rows=4009 loops=5)
+                          Sort Method: quicksort  Memory: 433kB
+                          Buffers: shared hit=162473 read=81181
+                          Worker 0:  Sort Method: quicksort  Memory: 423kB
+                          Worker 1:  Sort Method: quicksort  Memory: 298kB
+                          Worker 2:  Sort Method: quicksort  Memory: 423kB
+                          Worker 3:  Sort Method: quicksort  Memory: 299kB
+                          ->  Nested Loop  (cost=307.39..219296.81 rows=4607 width=26) (actual time=19.166..396.752 rows=4009 loops=5)
+                                Buffers: shared hit=162441 read=81181
+                                ->  Hash Join  (cost=307.09..217861.17 rows=4607 width=14) (actual time=19.136..387.834 rows=4009 loops=5)
                                       Hash Cond: (f.channel_key = c.channel_key)
-                                      Buffers: shared hit=102276 read=81180
-                                      ->  Hash Join  (cost=298.04..217772.48 rows=13858 width=18) (actual time=1.112..437.177 rows=22289 loops=5)
+                                      Buffers: shared hit=102299 read=81181
+                                      ->  Hash Join  (cost=304.04..217770.59 rows=13820 width=18) (actual time=1.239..367.501 rows=22289 loops=5)
                                             Hash Cond: (f.date_key = d.date_key)
-                                            Buffers: shared hit=102227 read=81180
-                                            ->  Hash Join  (cost=234.21..217599.25 rows=41592 width=22) (actual time=0.873..429.915 rows=22289 loops=5)
+                                            Buffers: shared hit=102240 read=81181
+                                            ->  Hash Join  (cost=239.21..217596.66 rows=41479 width=22) (actual time=0.937..362.223 rows=22289 loops=5)
                                                   Hash Cond: (f.time_key = t.time_key)
-                                                  Buffers: shared hit=102073 read=81180
-                                                  ->  Hash Join  (cost=205.14..217132.17 rows=166370 width=26) (actual time=0.750..389.853 rows=391731 loops=5)
+                                                  Buffers: shared hit=102081 read=81181
+                                                  ->  Hash Join  (cost=208.14..217128.78 rows=165918 width=26) (actual time=0.781..329.338 rows=391731 loops=5)
                                                         Hash Cond: (f.customer_sk = cu.customer_sk)
-                                                        Buffers: shared hit=102014 read=81180
-                                                        ->  Parallel Seq Scan on fact_transaction f  (cost=0.00..214710.70 rows=843598 width=30) (actual time=0.015..213.330 rows=689109 loops=5)
+                                                        Buffers: shared hit=102027 read=81181
+                                                        ->  Parallel Seq Scan on fact_transaction f  (cost=0.00..214710.32 rows=841305 width=30) (actual time=0.016..180.858 rows=689109 loops=5)
                                                               Filter: ((date_key >= 20180101) AND (date_key <= 20191231))
                                                               Rows Removed by Filter: 1026728
-                                                              Buffers: shared hit=101359 read=81180
-                                                        ->  Hash  (cost=192.93..192.93 rows=977 width=4) (actual time=0.715..0.717 rows=977 loops=5)
+                                                              Buffers: shared hit=101357 read=81181
+                                                        ->  Hash  (cost=195.93..195.93 rows=977 width=4) (actual time=0.750..0.751 rows=977 loops=5)
                                                               Buckets: 1024  Batches: 1  Memory Usage: 43kB
-                                                              Buffers: shared hit=655
-                                                              ->  Seq Scan on dim_customer cu  (cost=0.00..192.93 rows=977 width=4) (actual time=0.020..0.592 rows=977 loops=5)
+                                                              Buffers: shared hit=670
+                                                              ->  Seq Scan on dim_customer cu  (cost=0.00..195.93 rows=977 width=4) (actual time=0.020..0.631 rows=977 loops=5)
                                                                     Filter: (spend_tier = 'High'::text)
                                                                     Rows Removed by Filter: 3977
-                                                                    Buffers: shared hit=655
-                                                  ->  Hash  (cost=24.57..24.57 rows=360 width=4) (actual time=0.105..0.107 rows=360 loops=5)
+                                                                    Buffers: shared hit=670
+                                                  ->  Hash  (cost=26.57..26.57 rows=360 width=4) (actual time=0.118..0.119 rows=360 loops=5)
                                                         Buckets: 1024  Batches: 1  Memory Usage: 21kB
-                                                        Buffers: shared hit=59
-                                                        ->  Bitmap Heap Scan on dim_time t  (cost=7.07..24.57 rows=360 width=4) (actual time=0.021..0.070 rows=360 loops=5)
+                                                        Buffers: shared hit=54
+                                                        ->  Bitmap Heap Scan on dim_time t  (cost=7.07..26.57 rows=360 width=4) (actual time=0.029..0.077 rows=360 loops=5)
                                                               Recheck Cond: (time_band = 'Night (00-05)'::text)
-                                                              Heap Blocks: exact=9
-                                                              Buffers: shared hit=59
-                                                              ->  Bitmap Index Scan on ix_dim_time_band  (cost=0.00..6.98 rows=360 width=0) (actual time=0.014..0.015 rows=360 loops=5)
+                                                              Heap Blocks: exact=8
+                                                              Buffers: shared hit=54
+                                                              ->  Bitmap Index Scan on ix_dim_time_band  (cost=0.00..6.98 rows=360 width=0) (actual time=0.021..0.021 rows=360 loops=5)
                                                                     Index Cond: (time_band = 'Night (00-05)'::text)
                                                                     Buffers: shared hit=14
-                                            ->  Hash  (cost=54.71..54.71 rows=730 width=4) (actual time=0.227..0.229 rows=730 loops=5)
+                                            ->  Hash  (cost=55.71..55.71 rows=730 width=4) (actual time=0.288..0.288 rows=730 loops=5)
                                                   Buckets: 1024  Batches: 1  Memory Usage: 34kB
-                                                  Buffers: shared hit=154
-                                                  ->  Bitmap Heap Scan on dim_date d  (cost=15.76..54.71 rows=730 width=4) (actual time=0.050..0.165 rows=730 loops=5)
+                                                  Buffers: shared hit=159
+                                                  ->  Bitmap Heap Scan on dim_date d  (cost=15.76..55.71 rows=730 width=4) (actual time=0.058..0.204 rows=730 loops=5)
                                                         Recheck Cond: ((year >= 2018) AND (year <= 2019))
-                                                        Heap Blocks: exact=28
-                                                        Buffers: shared hit=154
-                                                        ->  Bitmap Index Scan on ix_dim_date_year  (cost=0.00..15.58 rows=730 width=0) (actual time=0.033..0.034 rows=730 loops=5)
+                                                        Heap Blocks: exact=29
+                                                        Buffers: shared hit=159
+                                                        ->  Bitmap Index Scan on ix_dim_date_year  (cost=0.00..15.58 rows=730 width=0) (actual time=0.039..0.040 rows=730 loops=5)
                                                               Index Cond: ((year >= 2018) AND (year <= 2019))
                                                               Buffers: shared hit=14
-                                      ->  Hash  (cost=1.04..1.04 rows=1 width=4) (actual time=18.424..18.425 rows=1 loops=5)
+                                      ->  Hash  (cost=3.04..3.04 rows=1 width=4) (actual time=17.853..17.853 rows=1 loops=5)
                                             Buckets: 1024  Batches: 1  Memory Usage: 9kB
-                                            Buffers: shared hit=5
-                                            ->  Seq Scan on dim_channel c  (cost=0.00..1.04 rows=1 width=4) (actual time=18.413..18.414 rows=1 loops=5)
+                                            Buffers: shared hit=15
+                                            ->  Seq Scan on dim_channel c  (cost=0.00..3.04 rows=1 width=4) (actual time=17.832..17.836 rows=1 loops=5)
                                                   Filter: (channel_name = 'Online'::text)
                                                   Rows Removed by Filter: 2
-                                                  Buffers: shared hit=5
+                                                  Buffers: shared hit=15
                                 ->  Index Scan using pk_dim_merchant on dim_merchant m  (cost=0.29..0.31 rows=1 width=20) (actual time=0.002..0.002 rows=1 loops=20046)
                                       Index Cond: (merchant_sk = f.merchant_sk)
                                       Buffers: shared hit=60142
 Planning:
   Buffers: shared hit=64
-Planning Time: 1.393 ms
+Planning Time: 1.359 ms
 JIT:
   Functions: 258
   Options: Inlining false, Optimization false, Expressions true, Deforming true
-  Timing: Generation 9.979 ms, Inlining 0.000 ms, Optimization 4.856 ms, Emission 87.508 ms, Total 102.343 ms
-Execution Time: 503.165 ms
+  Timing: Generation 9.776 ms, Inlining 0.000 ms, Optimization 4.232 ms, Emission 85.137 ms, Total 99.144 ms
+Execution Time: 425.479 ms

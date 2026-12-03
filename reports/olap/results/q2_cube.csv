@@ -57,18 +57,18 @@ Online,Electronics & Computers,Online,2433,344,14.1389
 International,Transportation,Chip,4142,342,8.2569
 ,Travel & Airlines,,38419,341,0.8876
 Online,Travel & Airlines,,22471,294,1.3084
-Online,Travel & Airlines,Online,15124,294,1.9439
 ,Travel & Airlines,Online,15124,294,1.9439
-Midwest,,,1614774,275,0.0170
+Online,Travel & Airlines,Online,15124,294,1.9439
 ,Restaurants & Bars,Chip,891117,275,0.0309
+Midwest,,,1614774,275,0.0170
 ,General Merchandise,Swipe,139536,259,0.1856
 ,Pharmacy & Drug Stores,Chip,401039,255,0.0636
 ,Gas Stations,,900507,249,0.0277
 International,Gas Stations,,6150,249,4.0488
 International,Pharmacy & Drug Stores,,1847,235,12.7233
 International,Restaurants & Bars,,17234,229,1.3288
-International,Gas Stations,Chip,5492,221,4.0240
 ,Gas Stations,Chip,718127,221,0.0308
+International,Gas Stations,Chip,5492,221,4.0240
 International,Pharmacy & Drug Stores,Chip,1615,219,13.5604
 West,,,1639764,216,0.0132
 South,,Chip,2286071,213,0.0093
@@ -77,21 +77,21 @@ International,Restaurants & Bars,Chip,15331,212,1.3828
 Midwest,,Chip,1285936,170,0.0132
 Northeast,,,1335793,165,0.0124
 South,,Swipe,570756,164,0.0287
-,Utilities & Telecom,,332262,160,0.0482
+,Utilities & Telecom,Online,159759,160,0.1002
 Online,Utilities & Telecom,Online,159759,160,0.1002
 Online,Utilities & Telecom,,159759,160,0.1002
-,Utilities & Telecom,Online,159759,160,0.1002
-,Pharmacy & Drug Stores,Online,142,142,100.0000
+,Utilities & Telecom,,332262,160,0.0482
 Online,Pharmacy & Drug Stores,Online,142,142,100.0000
+,Pharmacy & Drug Stores,Online,142,142,100.0000
 Online,Pharmacy & Drug Stores,,142,142,100.0000
 International,General Merchandise,Swipe,288,129,44.7917
 West,,Chip,1329793,128,0.0096
-International,Electronics & Computers,,128,125,97.6563
 Online,Restaurants & Bars,Online,125,125,100.0000
 Online,Restaurants & Bars,,125,125,100.0000
+International,Electronics & Computers,,128,125,97.6563
 ,Restaurants & Bars,Online,125,125,100.0000
-,Electronics & Computers,Chip,3010,114,3.7874
 International,Electronics & Computers,Chip,116,114,98.2759
+,Electronics & Computers,Chip,3010,114,3.7874
 South,General Merchandise,,307161,112,0.0365
 Midwest,,Swipe,328838,105,0.0319
 ,Grocery & Food Stores,Swipe,369951,103,0.0278
@@ -106,16 +106,16 @@ Midwest,General Merchandise,,161245,74,0.0459
 South,General Merchandise,Chip,249970,71,0.0284
 ,Services,,488097,68,0.0139
 International,Grocery & Food Stores,Swipe,1742,67,3.8462
-,Government,,61992,63,0.1016
 ,Government,Online,63,63,100.0000
+,Government,,61992,63,0.1016
 Online,Government,Online,63,63,100.0000
 Online,Government,,63,63,100.0000
 Midwest,Other Retail,,119021,62,0.0521
 ,Entertainment & Recreation,Chip,106092,56,0.0528
 ,Lodging,Swipe,30613,51,0.1666
 International,Lodging,Swipe,1406,48,3.4139
-International,Travel & Airlines,,47,47,100.0000
 ,Services,Chip,371091,47,0.0127
+International,Travel & Airlines,,47,47,100.0000
 Midwest,General Merchandise,Chip,130965,45,0.0344
 South,Restaurants & Bars,,412394,44,0.0107
 South,Grocery & Food Stores,,728502,44,0.0060
@@ -160,27 +160,27 @@ West,Restaurants & Bars,,235845,18,0.0076
 Northeast,Other Retail,Chip,89699,18,0.0201
 Midwest,Restaurants & Bars,Chip,187409,17,0.0091
 West,Grocery & Food Stores,,428574,17,0.0040
-Midwest,Restaurants & Bars,Swipe,45280,17,0.0375
+South,Grocery & Food Stores,Swipe,136255,17,0.0125
 International,Restaurants & Bars,Swipe,1903,17,0.8933
 ,Health & Medical,Chip,61042,17,0.0278
-South,Grocery & Food Stores,Swipe,136255,17,0.0125
+Midwest,Restaurants & Bars,Swipe,45280,17,0.0375
 International,Services,Chip,157,17,10.8280
+International,Pharmacy & Drug Stores,Swipe,232,16,6.8966
 Northeast,Entertainment & Recreation,,27841,16,0.0575
 South,Services,,196372,16,0.0081
-International,Pharmacy & Drug Stores,Swipe,232,16,6.8966
 South,Pharmacy & Drug Stores,Chip,157719,15,0.0095
 Northeast,Restaurants & Bars,Swipe,37830,15,0.0397
 South,Entertainment & Recreation,Swipe,10320,15,0.1453
 ,Services,Swipe,94669,14,0.0148
-Northeast,Restaurants & Bars,Chip,171727,13,0.0076
 ,Health & Medical,Swipe,13306,13,0.0977
+Northeast,Restaurants & Bars,Chip,171727,13,0.0076
 West,Pharmacy & Drug Stores,,100478,13,0.0129
-South,Services,Chip,156548,12,0.0077
 West,Grocery & Food Stores,Chip,353131,12,0.0034
+Midwest,Pharmacy & Drug Stores,,104785,12,0.0115
 Midwest,Services,,93794,12,0.0128
 South,Entertainment & Recreation,Chip,41430,12,0.0290
-Midwest,Pharmacy & Drug Stores,,104785,12,0.0115
 West,Restaurants & Bars,Chip,190148,12,0.0063
+South,Services,Chip,156548,12,0.0077
 Northeast,Pharmacy & Drug Stores,,91090,11,0.0121
 ,Electronics & Computers,Swipe,714,11,1.5406
 South,Pharmacy & Drug Stores,Swipe,39228,11,0.0280

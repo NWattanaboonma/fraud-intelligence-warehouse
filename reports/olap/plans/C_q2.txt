@@ -1,8 +1,8 @@
-Sort  (cost=21.10..21.34 rows=95 width=126) (actual time=0.457..0.467 rows=353 loops=1)
+Sort  (cost=21.10..21.34 rows=95 width=126) (actual time=0.436..0.446 rows=353 loops=1)
   Sort Key: (sum(fraud_count)) DESC
   Sort Method: quicksort  Memory: 48kB
   Buffers: shared hit=2
-  ->  MixedAggregate  (cost=0.00..17.98 rows=95 width=126) (actual time=0.221..0.359 rows=353 loops=1)
+  ->  MixedAggregate  (cost=0.00..17.98 rows=95 width=126) (actual time=0.228..0.343 rows=353 loops=1)
         Hash Key: region, mcc_category, channel_name
         Hash Key: region, mcc_category
         Hash Key: region
@@ -13,7 +13,7 @@ Sort  (cost=21.10..21.34 rows=95 width=126) (actual time=0.457..0.467 rows=353 l
         Group Key: ()
         Batches: 1  Memory Usage: 248kB
         Buffers: shared hit=2
-        ->  Seq Scan on mv_region_category_channel  (cost=0.00..3.73 rows=173 width=46) (actual time=0.003..0.011 rows=173 loops=1)
+        ->  Seq Scan on mv_region_category_channel  (cost=0.00..3.73 rows=173 width=46) (actual time=0.004..0.012 rows=173 loops=1)
               Buffers: shared hit=2
-Planning Time: 0.038 ms
-Execution Time: 0.493 ms
+Planning Time: 0.040 ms
+Execution Time: 0.475 ms

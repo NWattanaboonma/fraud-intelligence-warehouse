@@ -1,6 +1,6 @@
 # DWH Build Report
 
-_Generated 2026-12-01 06:32_
+_Generated 2026-12-02 07:00_
 
 ## Row counts
 | Table | Rows |
@@ -86,4 +86,4 @@ _Generated 2026-12-01 06:32_
 | amount_zscore | >= 3 | 95,987 | 1,414 | 1.473 |
 | amount_zscore | no history | 489 | 1 | 0.204 |
 
-_Runtime: 152s_
+_Runtime: 131s_

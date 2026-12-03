@@ -1,6 +1,6 @@
 # Raw Data Audit - IBM TabFormer
 
-_Generated 2026-12-01 06:23_
+_Generated 2026-12-02 06:52_
 
 ## 1. Volume
 | File | Rows | Columns |
@@ -165,4 +165,4 @@ Recommended window: **2015-2020** (largest window within 5-10M) = 8,915,708 rows
 | median_tx_per_user | 10,859 |
 | min_tx_per_user | 15 |
 
-_Runtime: 139s_
+_Runtime: 122s_

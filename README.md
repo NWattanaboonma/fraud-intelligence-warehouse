@@ -15,7 +15,7 @@ Held-out test period 2018–2019: 3,445,547 transactions, 4,578 frauds (0.13%), 
 | Detection with 10 alerts per day | catches **41%** of fraud, 26% of alerts are real (random checking: 0.2%) |
 | Yearly retraining (last 2 years) | 2019 PR-AUC **0.740** |
 | Fraud types (K-Means, k = 3, silhouette 0.317) | foreign card-present 40%, domestic online 52%, domestic in-person far from home 8% |
-| OLAP with materialized views | roll-up 2,769 → 0.3 ms, cube 8,857 → 1.0 ms |
+| OLAP with materialized views | roll-up 3,164 → 0.5 ms, cube 9,495 → 1.1 ms (over 6,000× faster) |
 | Scoring latency | 0.34 ms per transaction, 271k rows/s in batch |
 | Tests | 62 automated tests run inside Docker |
 

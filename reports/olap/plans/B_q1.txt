@@ -1,29 +1,29 @@
-Sort  (cost=591256.04..591256.66 rows=250 width=60) (actual time=4113.389..4113.396 rows=86 loops=1)
+Sort  (cost=591263.94..591264.57 rows=250 width=60) (actual time=3664.110..3664.115 rows=86 loops=1)
   Sort Key: d.year, d.quarter, d.month
   Sort Method: quicksort  Memory: 30kB
-  Buffers: shared hit=100669 read=81898
-  ->  MixedAggregate  (cost=77.30..591246.08 rows=250 width=60) (actual time=4113.322..4113.362 rows=86 loops=1)
+  Buffers: shared hit=100597 read=81970
+  ->  MixedAggregate  (cost=78.30..591253.98 rows=250 width=60) (actual time=3664.053..3664.085 rows=86 loops=1)
         Hash Key: d.year, d.quarter, d.month
         Hash Key: d.year, d.quarter
         Hash Key: d.year
         Group Key: ()
         Batches: 1  Memory Usage: 72kB
-        Buffers: shared hit=100669 read=81898
-        ->  Hash Join  (cost=77.30..290971.25 rows=8579120 width=16) (actual time=188.186..2189.372 rows=8579189 loops=1)
+        Buffers: shared hit=100597 read=81970
+        ->  Hash Join  (cost=78.30..290973.35 rows=8579286 width=16) (actual time=124.460..1937.041 rows=8579189 loops=1)
               Hash Cond: (f.date_key = d.date_key)
-              Buffers: shared hit=100669 read=81898
-              ->  Seq Scan on fact_transaction f  (cost=0.00..268330.20 rows=8579120 width=8) (actual time=0.009..671.996 rows=8579189 loops=1)
-                    Buffers: shared hit=100641 read=81898
-              ->  Hash  (cost=49.91..49.91 rows=2191 width=16) (actual time=188.149..188.150 rows=2191 loops=1)
+              Buffers: shared hit=100597 read=81970
+              ->  Seq Scan on fact_transaction f  (cost=0.00..268330.86 rows=8579286 width=8) (actual time=0.007..614.275 rows=8579189 loops=1)
+                    Buffers: shared hit=100568 read=81970
+              ->  Hash  (cost=50.91..50.91 rows=2191 width=16) (actual time=124.441..124.442 rows=2191 loops=1)
                     Buckets: 4096  Batches: 1  Memory Usage: 135kB
-                    Buffers: shared hit=28
-                    ->  Seq Scan on dim_date d  (cost=0.00..49.91 rows=2191 width=16) (actual time=187.511..187.737 rows=2191 loops=1)
-                          Buffers: shared hit=28
+                    Buffers: shared hit=29
+                    ->  Seq Scan on dim_date d  (cost=0.00..50.91 rows=2191 width=16) (actual time=123.934..124.161 rows=2191 loops=1)
+                          Buffers: shared hit=29
 Planning:
   Buffers: shared hit=13
-Planning Time: 0.225 ms
+Planning Time: 0.205 ms
 JIT:
   Functions: 19
   Options: Inlining true, Optimization true, Expressions true, Deforming true
-  Timing: Generation 1.295 ms, Inlining 7.861 ms, Optimization 89.790 ms, Emission 89.932 ms, Total 188.878 ms
-Execution Time: 4114.825 ms
+  Timing: Generation 1.024 ms, Inlining 6.269 ms, Optimization 67.372 ms, Emission 50.322 ms, Total 124.987 ms
+Execution Time: 3665.240 ms

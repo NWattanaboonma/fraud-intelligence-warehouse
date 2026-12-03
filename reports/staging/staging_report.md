@@ -1,6 +1,6 @@
 # Staging Report (after cleaning)
 
-_Generated 2026-12-01 06:29_
+_Generated 2026-12-02 06:58_
 
 ## ETL log
 | Step | Rows in | Rows out | Rejected | Note |
@@ -74,4 +74,4 @@ _none_
 | Online | 1,066,707 | 5,978 | 0.56 |
 | Swipe | 1,460,761 | 879 | 0.06 |
 
-_Runtime: 227s_
+_Runtime: 202s_

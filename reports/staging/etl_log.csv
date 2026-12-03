@@ -1,7 +1,7 @@
 run_id,step,rows_in,rows_out,rows_rejected,note,started_at,finished_at
-20261201-062601-4fbe09,tx_filter_years,24386900,10251551,14135349,keep 2014-2019; drop <2014 and 2020 (no fraud labels),2026-12-01 06:26:05.637927,2026-12-01 06:26:25.201514
-20261201-062601-4fbe09,tx_drop_exact_duplicates,10251551,10251530,21,identical in all 15 columns,2026-12-01 06:26:25.201598,2026-12-01 06:26:48.798476
-20261201-062601-4fbe09,tx_type_and_standardise,10251530,10251530,0,"amount->decimal, timestamp, zip, state fill, error flags, label 0/1",2026-12-01 06:26:48.798549,2026-12-01 06:27:45.147074
-20261201-062601-4fbe09,users_clean,2000,2000,0,"$ -> decimal, hash name, drop address/apartment",2026-12-01 06:27:45.393990,2026-12-01 06:27:47.301995
-20261201-062601-4fbe09,cards_clean,6146,6146,0,"hash card number, drop CVV + dark_web, dates, $ -> decimal",2026-12-01 06:27:47.512124,2026-12-01 06:27:47.764347
-20261201-062601-4fbe09,tx_referential_integrity,10251530,10251530,0,drop tx without matching user/card,2026-12-01 06:27:47.764412,2026-12-01 06:28:01.790516
+20261202-065436-f51f6a,tx_filter_years,24386900,10251551,14135349,keep 2014-2019; drop <2014 and 2020 (no fraud labels),2026-12-02 06:54:39.876350,2026-12-02 06:54:57.477916
+20261202-065436-f51f6a,tx_drop_exact_duplicates,10251551,10251530,21,identical in all 15 columns,2026-12-02 06:54:57.477960,2026-12-02 06:55:19.647062
+20261202-065436-f51f6a,tx_type_and_standardise,10251530,10251530,0,"amount->decimal, timestamp, zip, state fill, error flags, label 0/1",2026-12-02 06:55:19.647121,2026-12-02 06:56:09.888416
+20261202-065436-f51f6a,users_clean,2000,2000,0,"$ -> decimal, hash name, drop address/apartment",2026-12-02 06:56:10.099273,2026-12-02 06:56:11.523974
+20261202-065436-f51f6a,cards_clean,6146,6146,0,"hash card number, drop CVV + dark_web, dates, $ -> decimal",2026-12-02 06:56:11.689637,2026-12-02 06:56:11.895071
+20261202-065436-f51f6a,tx_referential_integrity,10251530,10251530,0,drop tx without matching user/card,2026-12-02 06:56:11.895123,2026-12-02 06:56:24.359445
